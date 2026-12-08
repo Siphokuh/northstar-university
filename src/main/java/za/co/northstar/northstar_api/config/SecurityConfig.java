@@ -1,9 +1,12 @@
 
 
+
 package za.co.northstar.northstar_api.config;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -22,21 +25,32 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @EnableWebSecurity
 public class SecurityConfig {
 
+    @Value("${NORTHSTAR_FRONTEND_URL:}")
+    private String frontendUrl;
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // Allow the Northstar frontend to communicate with the API.
+    // Allow local and deployed Northstar frontends to communicate with the API.
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of(
-                "http://127.0.0.1:5500",
-                "http://localhost:5500"
-        ));
+        List<String> allowedOrigins = new ArrayList<>();
+
+        // Local development addresses
+        allowedOrigins.add("http://127.0.0.1:5500");
+        allowedOrigins.add("http://localhost:5500");
+
+        // Deployed frontend address
+        if (frontendUrl != null && !frontendUrl.isBlank()) {
+            allowedOrigins.add(frontendUrl.trim());
+        }
+
+        configuration.setAllowedOrigins(allowedOrigins);
 
         configuration.setAllowedMethods(List.of(
                 "GET",
@@ -85,7 +99,6 @@ public class SecurityConfig {
                 // Public applicant registration
                 .requestMatchers(HttpMethod.POST, "/api/applicants").permitAll()
 
-                // Applicant management requires administrator access
                 .requestMatchers("/api/applicants/**").hasRole("ADMIN")
 
                 // Public application submission
@@ -94,16 +107,10 @@ public class SecurityConfig {
                 // Public application tracking
                 .requestMatchers(HttpMethod.GET, "/api/applications/*").permitAll()
 
-                // All application administration requires ADMIN
-                .requestMatchers(
-                        HttpMethod.GET,
-                        "/api/applications"
-                ).hasRole("ADMIN")
+                // Administrator application management
+                .requestMatchers(HttpMethod.GET, "/api/applications").hasRole("ADMIN")
 
-                .requestMatchers(
-                        HttpMethod.PUT,
-                        "/api/applications/*"
-                ).hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/applications/*").hasRole("ADMIN")
 
                 .requestMatchers(
                         HttpMethod.PATCH,

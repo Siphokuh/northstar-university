@@ -1,11 +1,11 @@
-
-
 // ==========================================
 // NORTHSTAR UNIVERSITY
 // ADMIN DASHBOARD
 // ==========================================
 
-const API_BASE_URL = "http://localhost:8080/api";
+const API_BASE_URL = (
+    window.NORTHSTAR_API_URL || "http://localhost:8080/api"
+).replace(/\/+$/, "");
 
 let adminAuthorization = null;
 let allApplications = [];
@@ -999,6 +999,7 @@ logoutButton.addEventListener("click", function () {
 
     applicationSearch.value = "";
     statusFilter.value = "";
+
     programmeFilter.innerHTML = `
         <option value="">All Programmes</option>
     `;

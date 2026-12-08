@@ -1,6 +1,17 @@
 
 
-const API_BASE_URL = "http://localhost:8080/api";
+
+// ==========================================
+// NORTHSTAR UNIVERSITY
+// API CONFIGURATION
+// ==========================================
+
+// Local development uses localhost.
+// Production will use the deployed backend URL.
+const API_BASE_URL = (
+    window.NORTHSTAR_API_URL || "http://localhost:8080/api"
+).replace(/\/+$/, "");
+
 
 // ==========================================
 // 1. APPLICANT REGISTRATION
