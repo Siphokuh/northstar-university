@@ -1,0 +1,442 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Northstar University | Admin Portal</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="admin-header">
+        <div class="header-content">
+            <div class="brand">
+                <h1>Northstar University</h1>
+                <p>Administration Portal</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <!-- ADMIN LOGIN -->
+        <section id="adminLogin" class="login-section">
+
+            <h2>Administrator Login</h2>
+            <p>Sign in to manage university applications.</p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="adminEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        required
+                        placeholder="Administrator email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        required
+                        placeholder="Enter your password"
+                    >
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Sign In
+                </button>
+
+                <p id="loginStatus" class="status-message" role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ADMIN DASHBOARD -->
+        <section id="adminDashboard" hidden>
+
+            <div class="dashboard-heading">
+                <div>
+                    <h2>Application Management</h2>
+                    <p>Review and manage submitted applications.</p>
+                </div>
+
+                <div class="dashboard-actions">
+
+                    <button
+                        type="button"
+                        id="refreshApplications"
+                        class="secondary-button"
+                    >
+                        Refresh Applications
+                    </button>
+
+                    <button
+                        type="button"
+                        id="logoutButton"
+                        class="danger-button"
+                    >
+                        Log Out
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- SUMMARY STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Applications</p>
+                    <h3 id="totalApplications">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending Applications</p>
+                    <h3 id="pendingApplications">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Approved Applications</p>
+                    <h3 id="approvedApplications">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Rejected Applications</p>
+                    <h3 id="rejectedApplications">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Approval Rate</p>
+                    <h3 id="approvalRate">0%</h3>
+                </div>
+
+            </div>
+
+
+            <!-- APPLICATION STATUS BREAKDOWN -->
+            <div class="table-card status-chart-card">
+
+                <div class="table-heading">
+                    <h3>Application Status Breakdown</h3>
+                    <p>Visual overview of the current application statuses.</p>
+                </div>
+
+                <div class="status-chart-container">
+
+                    <div class="status-chart">
+
+                        <div class="chart-item">
+                            <div class="chart-label">
+                                <span class="chart-dot approved-dot"></span>
+                                <span>Approved</span>
+                            </div>
+
+                            <div class="chart-bar-background">
+                                <div
+                                    id="approvedChartBar"
+                                    class="chart-bar approved-bar"
+                                    style="width: 0%"
+                                ></div>
+                            </div>
+
+                            <strong id="approvedChartCount">0</strong>
+                        </div>
+
+
+                        <div class="chart-item">
+                            <div class="chart-label">
+                                <span class="chart-dot pending-dot"></span>
+                                <span>Pending</span>
+                            </div>
+
+                            <div class="chart-bar-background">
+                                <div
+                                    id="pendingChartBar"
+                                    class="chart-bar pending-bar"
+                                    style="width: 0%"
+                                ></div>
+                            </div>
+
+                            <strong id="pendingChartCount">0</strong>
+                        </div>
+
+
+                        <div class="chart-item">
+                            <div class="chart-label">
+                                <span class="chart-dot rejected-dot"></span>
+                                <span>Rejected</span>
+                            </div>
+
+                            <div class="chart-bar-background">
+                                <div
+                                    id="rejectedChartBar"
+                                    class="chart-bar rejected-bar"
+                                    style="width: 0%"
+                                ></div>
+                            </div>
+
+                            <strong id="rejectedChartCount">0</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-total">
+                        <span>Total Applications</span>
+                        <strong id="chartTotalApplications">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="table-card">
+
+                <div class="table-heading">
+                    <h3>Search and Filter Applications</h3>
+                    <p>Find applications using applicant information or application details.</p>
+                </div>
+
+                <div class="filters-container">
+
+                    <div class="form-group">
+                        <label for="applicationSearch">
+                            Search Applications
+                        </label>
+
+                        <input
+                            type="search"
+                            id="applicationSearch"
+                            placeholder="Search name, email or reference..."
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="statusFilter">
+                            Application Status
+                        </label>
+
+                        <select id="statusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="programmeFilter">
+                            Programme
+                        </label>
+
+                        <select id="programmeFilter">
+                            <option value="">All Programmes</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+
+                        <button
+                            type="button"
+                            id="clearFilters"
+                            class="secondary-button"
+                        >
+                            Clear Filters
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p id="filterResults" class="status-message" role="status">
+                    Showing all applications.
+                </p>
+
+            </div>
+
+
+            <!-- APPLICATIONS TABLE -->
+            <div class="table-card">
+
+                <div class="table-heading">
+                    <h3>Submitted Applications</h3>
+                    <p>Select an application to view its full details.</p>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Applicant ID</th>
+                                <th>Programme</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="applicationsTableBody">
+                            <tr>
+                                <td colspan="5">
+                                    No applications loaded yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+                <div class="pagination-controls">
+
+                    <div class="form-group">
+                        <label for="pageSize">
+                            Applications per page
+                        </label>
+
+                        <select id="pageSize">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+
+                    <div class="pagination-navigation">
+
+                        <button
+                            type="button"
+                            id="previousPage"
+                            class="secondary-button"
+                            disabled
+                        >
+                            Previous
+                        </button>
+
+                        <span id="pageInfo" aria-live="polite">
+                            Page 1 of 1
+                        </span>
+
+                        <button
+                            type="button"
+                            id="nextPage"
+                            class="secondary-button"
+                            disabled
+                        >
+                            Next
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPLICANT DETAILS -->
+            <section id="applicantDetails" class="table-card" hidden>
+
+                <div class="table-heading">
+
+                    <div>
+                        <h3>Applicant Details</h3>
+                        <p>Complete information for the selected application.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="closeApplicantDetails"
+                        class="secondary-button"
+                    >
+                        Close Details
+                    </button>
+
+                </div>
+
+                <div class="applicant-details-content">
+
+                    <div class="details-group">
+                        <h4>Personal Information</h4>
+
+                        <p><strong>Full Name:</strong>
+                            <span id="detailFullName"></span>
+                        </p>
+
+                        <p><strong>Date of Birth:</strong>
+                            <span id="detailDateOfBirth"></span>
+                        </p>
+
+                        <p><strong>Email Address:</strong>
+                            <span id="detailEmail"></span>
+                        </p>
+
+                        <p><strong>Phone Number:</strong>
+                            <span id="detailPhone"></span>
+                        </p>
+                    </div>
+
+                    <div class="details-group">
+                        <h4>Application Information</h4>
+
+                        <p><strong>Reference:</strong>
+                            <span id="detailReference"></span>
+                        </p>
+
+                        <p><strong>Programme:</strong>
+                            <span id="detailProgramme"></span>
+                        </p>
+
+                        <p><strong>Status:</strong>
+                            <span id="detailStatus"></span>
+                        </p>
+
+                        <p><strong>Submission Date:</strong>
+                            <span id="detailCreatedAt"></span>
+                        </p>
+
+                        <p><strong>Last Updated:</strong>
+                            <span id="detailUpdatedAt"></span>
+                        </p>
+                    </div>
+
+                    <div class="details-group">
+                        <h4>Applicant Notes</h4>
+
+                        <p id="detailNotes">
+                            No additional notes provided.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <p id="dashboardStatus" class="status-message" role="status"></p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
