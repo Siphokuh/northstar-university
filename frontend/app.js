@@ -1,16 +1,41 @@
 
-
-
 // ==========================================
 // NORTHSTAR UNIVERSITY
 // API CONFIGURATION
 // ==========================================
 
-// Local development uses localhost.
-// Production will use the deployed backend URL.
+// Connect to the deployed Spring Boot backend.
 const API_BASE_URL = (
-    window.NORTHSTAR_API_URL || "http://localhost:8080/api"
+    window.NORTHSTAR_API_URL ||
+    "https://northstar-university-1.onrender.com/api"
 ).replace(/\/+$/, "");
+
+
+// ==========================================
+// HELPER FUNCTIONS
+// ==========================================
+
+async function readResponse(response) {
+    const text = await response.text();
+
+    if (!text) {
+        return {};
+    }
+
+    try {
+        return JSON.parse(text);
+    } catch {
+        return { message: text };
+    }
+}
+
+function displayMessage(element, message, isError = false) {
+    if (!element) return;
+
+    element.textContent = message;
+    element.style.color = isError ? "#F0A0A0" : "#A8C9A9";
+    element.style.whiteSpace = "pre-line";
+}
 
 
 // ==========================================
@@ -21,7 +46,9 @@ const applicantForm = document.getElementById("applicantForm");
 const formStatus = document.getElementById("formStatus");
 
 if (applicantForm) {
+
     applicantForm.addEventListener("submit", async function (event) {
+
         event.preventDefault();
 
         const submitButton = applicantForm.querySelector(
@@ -32,14 +59,9 @@ if (applicantForm) {
             firstName: document.getElementById("firstName").value.trim(),
             lastName: document.getElementById("lastName").value.trim(),
             email: document.getElementById("email").value.trim(),
-            phone: document.getElementById("phone").value.trim()
+            phone: document.getElementById("phone").value.trim(),
+            dateOfBirth: document.getElementById("dateOfBirth").value
         };
-
-        const dateOfBirth = document.getElementById("dateOfBirth").value;
-
-        if (dateOfBirth) {
-            applicantData.dateOfBirth = dateOfBirth;
-        }
 
         const programme = document.getElementById("programme").value;
 
@@ -48,8 +70,17 @@ if (applicantForm) {
         );
 
         try {
+
             if (!selectedNotification) {
-                throw new Error("Please select a notification preference.");
+                throw new Error(
+                    "Please select a notification preference."
+                );
+            }
+
+            if (!programme) {
+                throw new Error(
+                    "Please select a programme."
+                );
             }
 
             if (submitButton) {
@@ -57,10 +88,13 @@ if (applicantForm) {
                 submitButton.textContent = "Submitting...";
             }
 
-            formStatus.textContent = "Registering your details...";
-            formStatus.style.color = "#A8C9A9";
+            displayMessage(
+                formStatus,
+                "Registering your details..."
+            );
 
-            // STEP 1: Register applicant
+            // STEP 1: REGISTER APPLICANT
+
             const applicantResponse = await fetch(
                 `${API_BASE_URL}/applicants`,
                 {
@@ -72,7 +106,9 @@ if (applicantForm) {
                 }
             );
 
-            const applicantResult = await applicantResponse.json();
+            const applicantResult = await readResponse(
+                applicantResponse
+            );
 
             if (!applicantResponse.ok) {
                 throw new Error(
@@ -82,16 +118,21 @@ if (applicantForm) {
                 );
             }
 
-            // STEP 2: Prepare application information
+            // STEP 2: PREPARE APPLICATION
+
             const applicationData = {
                 applicantId: applicantResult.id,
                 programme: programme,
                 notificationPreference: selectedNotification.value
             };
 
-            formStatus.textContent = "Submitting your application...";
+            displayMessage(
+                formStatus,
+                "Submitting your application..."
+            );
 
-            // STEP 3: Submit application
+            // STEP 3: SUBMIT APPLICATION
+
             const applicationResponse = await fetch(
                 `${API_BASE_URL}/applications`,
                 {
@@ -103,7 +144,9 @@ if (applicantForm) {
                 }
             );
 
-            const applicationResult = await applicationResponse.json();
+            const applicationResult = await readResponse(
+                applicationResponse
+            );
 
             if (!applicationResponse.ok) {
                 throw new Error(
@@ -113,36 +156,42 @@ if (applicantForm) {
                 );
             }
 
-            // STEP 4: Display application confirmation
+            // STEP 4: DISPLAY CONFIRMATION
+
             const reference = applicationResult.reference;
 
             const notificationMessage =
                 applicationResult.notificationMessage ||
                 "Please keep your application reference safe.";
 
-            formStatus.textContent =
+            const successMessage =
                 "APPLICATION SUBMITTED SUCCESSFULLY!\n\n" +
                 "Your application reference is:\n" +
                 reference +
                 "\n\n" +
                 notificationMessage +
                 "\n\n" +
-                "Please keep this reference safe so you can track your application.";
+                "Use this reference to track your application.";
 
-            formStatus.style.color = "#A8C9A9";
-            formStatus.style.whiteSpace = "pre-line";
+            displayMessage(
+                formStatus,
+                successMessage
+            );
 
             applicantForm.reset();
 
         } catch (error) {
+
             console.error("Registration error:", error);
 
-            formStatus.textContent =
-                error.message || "Something went wrong. Please try again.";
-
-            formStatus.style.color = "#F0A0A0";
+            displayMessage(
+                formStatus,
+                error.message || "Something went wrong. Please try again.",
+                true
+            );
 
         } finally {
+
             if (submitButton) {
                 submitButton.disabled = false;
                 submitButton.textContent = "Submit Application";
@@ -160,7 +209,9 @@ const trackingForm = document.getElementById("trackingForm");
 const trackingStatus = document.getElementById("trackingStatus");
 
 if (trackingForm) {
+
     trackingForm.addEventListener("submit", async function (event) {
+
         event.preventDefault();
 
         const reference = document
@@ -168,15 +219,29 @@ if (trackingForm) {
             .value.trim()
             .toUpperCase();
 
+        if (!reference) {
+            displayMessage(
+                trackingStatus,
+                "Please enter your application reference.",
+                true
+            );
+            return;
+        }
+
         try {
-            trackingStatus.textContent = "Searching for your application...";
-            trackingStatus.style.color = "#A8C9A9";
+
+            displayMessage(
+                trackingStatus,
+                "Searching for your application..."
+            );
+
+            // REQUEST APPLICATION DETAILS
 
             const response = await fetch(
                 `${API_BASE_URL}/applications/${encodeURIComponent(reference)}`
             );
 
-            const result = await response.json();
+            const result = await readResponse(response);
 
             if (!response.ok) {
                 throw new Error(
@@ -186,22 +251,56 @@ if (trackingForm) {
                 );
             }
 
-            trackingStatus.innerHTML = `
-                <strong>Application found!</strong><br><br>
-                Reference: <strong>${result.reference}</strong><br>
-                Programme: <strong>${result.programme}</strong><br>
-                Current status: <strong>${result.status}</strong>
-            `;
+            // DISPLAY APPLICATION DETAILS SAFELY
+
+            trackingStatus.replaceChildren();
+
+            const details = [
+                ["Reference", result.reference],
+                ["Programme", result.programme],
+                ["Application status", result.status]
+            ];
+
+            const heading = document.createElement("strong");
+            heading.textContent = "Application found!";
+            trackingStatus.appendChild(heading);
+
+            details.forEach(([label, value]) => {
+
+                const paragraph = document.createElement("p");
+                const labelElement = document.createElement("strong");
+
+                labelElement.textContent = `${label}: `;
+
+                paragraph.appendChild(labelElement);
+                paragraph.appendChild(
+                    document.createTextNode(value || "Not available")
+                );
+
+                trackingStatus.appendChild(paragraph);
+            });
 
             trackingStatus.style.color = "#A8C9A9";
 
         } catch (error) {
+
             console.error("Tracking error:", error);
 
-            trackingStatus.textContent =
-                error.message || "Unable to retrieve your application.";
-
-            trackingStatus.style.color = "#F0A0A0";
+            displayMessage(
+                trackingStatus,
+                error.message || "Unable to retrieve your application.",
+                true
+            );
         }
     });
 }
+
+
+// ==========================================
+// 3. API CONNECTION CHECK
+// ==========================================
+
+console.log(
+    "Northstar University API configured:",
+    API_BASE_URL
+);

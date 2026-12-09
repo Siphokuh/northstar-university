@@ -1,7 +1,4 @@
 
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -306,25 +303,29 @@
                     <div class="form-group">
                         <label for="firstName">First Name *</label>
                         <input type="text" id="firstName" name="firstName"
-                            placeholder="Enter your first name" maxlength="80" required>
+                            placeholder="Enter your first name"
+                            maxlength="80" required>
                     </div>
 
                     <div class="form-group">
                         <label for="lastName">Last Name *</label>
                         <input type="text" id="lastName" name="lastName"
-                            placeholder="Enter your last name" maxlength="80" required>
+                            placeholder="Enter your last name"
+                            maxlength="80" required>
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email Address *</label>
                         <input type="email" id="email" name="email"
-                            placeholder="example@email.com" maxlength="255" required>
+                            placeholder="example@email.com"
+                            maxlength="255" required>
                     </div>
 
                     <div class="form-group">
                         <label for="phone">Phone Number *</label>
                         <input type="tel" id="phone" name="phone"
-                            placeholder="Enter your phone number" maxlength="30" required>
+                            placeholder="Enter your phone number"
+                            maxlength="30" required>
                     </div>
 
                     <div class="form-group">
@@ -361,8 +362,9 @@
                         <h3>Application Reference Delivery</h3>
 
                         <p>
-                            How would you prefer to receive your
-                            application reference?
+                            Your application reference will be displayed
+                            after submission. Email delivery is also
+                            available when configured.
                         </p>
                     </div>
 
@@ -383,39 +385,14 @@
                                 <strong>✉ Email</strong>
 
                                 <small>
-                                    Receive your reference at your
-                                    registered email address.
-                                </small>
-                            </span>
-
-                        </label>
-
-                        <label class="delivery-option" for="deliverySms">
-
-                            <input
-                                type="radio"
-                                id="deliverySms"
-                                name="notificationPreference"
-                                value="SMS"
-                            >
-
-                            <span class="delivery-option-content">
-                                <strong>▣ SMS</strong>
-
-                                <small>
-                                    Receive your reference at your
-                                    registered cellphone number.
+                                    Request delivery of your reference
+                                    to your registered email address.
                                 </small>
                             </span>
 
                         </label>
 
                     </div>
-
-                    <p class="delivery-note">
-                        Your reference will also be displayed on
-                        the registration confirmation screen.
-                    </p>
 
                 </div>
 
@@ -581,8 +558,7 @@
 
     </footer>
 
-    <!-- Load API configuration before the application script -->
-    <script src="config.js"></script>
+    <!-- APPLICATION JAVASCRIPT -->
     <script src="app.js"></script>
 
 </body>
