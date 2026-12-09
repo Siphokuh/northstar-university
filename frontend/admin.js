@@ -1,10 +1,12 @@
+
 // ==========================================
 // NORTHSTAR UNIVERSITY
 // ADMIN DASHBOARD
 // ==========================================
 
 const API_BASE_URL = (
-    window.NORTHSTAR_API_URL || "http://localhost:8080/api"
+    window.NORTHSTAR_API_URL ||
+    "https://northstar-university-1.onrender.com/api"
 ).replace(/\/+$/, "");
 
 let adminAuthorization = null;

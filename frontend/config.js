@@ -1,6 +1,8 @@
-// ==========================================
-// NORTHSTAR UNIVERSITY
-// API CONFIGURATION
-// ==========================================
 
-window.NORTHSTAR_API_URL = "http://localhost:8080/api";
+ // ==========================================
+ // NORTHSTAR UNIVERSITY
+ // API CONFIGURATION
+ // ==========================================
+
+window.NORTHSTAR_API_URL =
+    "https://northstar-university-1.onrender.com/api";
