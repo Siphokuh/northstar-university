@@ -1,5 +1,6 @@
 
 
+
 package za.co.northstar.northstar_api.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -89,15 +90,18 @@ public class EmailService {
                     response.statusCode() >= 300) {
 
                 throw new IllegalStateException(
-                        "Resend email request failed with HTTP status "
+                        "Resend returned HTTP "
                                 + response.statusCode()
-                                + ": " + response.body()
+                                + ". Response: "
+                                + response.body()
                 );
             }
 
         } catch (Exception exception) {
+
             throw new IllegalStateException(
-                    "Unable to send application confirmation email.",
+                    "Unable to send application confirmation email: "
+                            + exception.getMessage(),
                     exception
             );
         }
