@@ -1,17 +1,27 @@
-.git
-.github
-.vscode
-.idea
 
-target/
-certificates/
-*.log
+# ==========================================
+# STAGE 1: BUILD THE SPRING BOOT APPLICATION
+# ==========================================
 
-.env
-.env.*
-!.env.example
+FROM maven:3.9-eclipse-temurin-21 AS build
 
-README.md
-HELP.md
-Dockerfile
-.dockerignore
+WORKDIR /app
+
+COPY pom.xml .
+COPY src ./src
+
+RUN mvn clean package -DskipTests
+
+# ==========================================
+# STAGE 2: RUN THE APPLICATION
+# ==========================================
+
+FROM eclipse-temurin:21-jre
+
+WORKDIR /app
+
+COPY --from=build /app/target/northstar-api-0.0.1-SNAPSHOT.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
