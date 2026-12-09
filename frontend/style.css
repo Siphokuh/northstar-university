@@ -1,5 +1,4 @@
 
-
 /* ==========================================
    1. DESIGN SYSTEM
 ========================================== */
@@ -938,56 +937,25 @@ nav a:hover {
 
 
 /* ==========================================
-   12. FOOTER
+   12. MINIMAL FOOTER
 ========================================== */
 
-footer {
-    padding: 55px 24px 22px;
+.site-footer {
+    width: 100%;
+    padding: 22px 24px;
     background: #0E1D16;
     border-top: 1px solid #304A38;
 }
 
-.footer-brand,
-.footer-links,
 .footer-bottom {
     width: 100%;
     max-width: var(--content-width);
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.footer-brand p {
-    max-width: 350px;
-    margin-top: 12px;
-    color: #A8B9AA;
-    font-size: 12px;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    margin-top: 32px;
-    padding-bottom: 30px;
-}
-
-.footer-links a {
-    color: #B0C0B2;
-    text-decoration: none;
-    font-size: 12px;
-}
-
-.footer-links a:hover {
-    color: var(--primary);
-}
-
-.footer-bottom {
-    padding-top: 20px;
-    border-top: 1px solid #304A38;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }
 
 .footer-bottom p {
@@ -1130,6 +1098,13 @@ footer {
 
     .footer-bottom {
         flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 5px;
+    }
+
+    .site-footer {
+        padding: 20px;
     }
 }
 
@@ -1192,8 +1167,4 @@ footer {
         padding: 14px;
     }
 
-    .footer-links {
-        flex-direction: column;
-        gap: 13px;
-    }
 }
