@@ -1,6 +1,5 @@
 
 
-
 package za.co.northstar.northstar_api.service;
 
 import org.slf4j.Logger;
@@ -79,7 +78,7 @@ public class ApplicationService {
         application.setNotes(request.getNotes());
         application.setStatus(ApplicationStatus.Pending);
 
-        // Save application first. Repository save commits its transaction.
+        // Save application first
         Application savedApplication =
                 applicationRepository.save(application);
 
@@ -224,7 +223,8 @@ public class ApplicationService {
 
         application.setStatus(request.getStatus());
 
-        Application updatedApplication = applicationRepository.save(application);
+        Application updatedApplication =
+                applicationRepository.save(application);
 
         return convertToResponse(updatedApplication);
     }

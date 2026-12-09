@@ -35,11 +35,9 @@ public class Application {
     @Column(name = "updated_at", insertable = false, updatable = false)
     private LocalDateTime updatedAt;
 
-
     // Default constructor
     public Application() {
     }
-
 
     // Getters and setters
 

@@ -8,4 +8,3 @@ public enum ApplicationStatus {
     Rejected
 
 }
-skho
